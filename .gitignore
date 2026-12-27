@@ -8,7 +8,7 @@
 /.tools/
 /hugo.exe
 
-# 草稿：只留本地，不进公开仓库（由 VPS 备份兜底）
+# 草稿：只留本地，不进公开仓库（随工作区手动备份到 Google Drive）
 /drafts/
 /content/drafts/
 
@@ -16,9 +16,6 @@
 /.preview-*.png
 /home-preview.html
 /post-preview.html
-
-# 备份脚本的 VPS 连接信息（含主机地址，勿公开）
-.env.backup
 
 # 系统与编辑器
 .DS_Store
@@ -31,6 +28,5 @@ Thumbs.db
 /.preview-content/
 .hugo_build.lock
 
-# 环境变量文件一律不进仓库（示例除外）
+# 环境变量文件一律不进仓库
 .env*
-!.env.backup.example

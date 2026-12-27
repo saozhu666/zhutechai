@@ -40,7 +40,7 @@ AI · VPS · 科技实测笔记。写给零基础读者的步骤型教程。
 ├── layouts/                 # 对主题的少量覆盖（首页、文章页、归档、RSS、短代码）
 ├── assets/css/extended/     # 折镜自定义样式（编号即加载顺序）
 ├── static/                  # 图标、OG 封面、搜索增强脚本
-├── scripts/                 # 写作与备份脚本
+├── scripts/                 # 写作与构建脚本
 ├── themes/PaperMod/         # 主题源码（v8.0 之后 main 快照 2ede2cd，已随仓库提交，无需 submodule）
 ├── i18n/zh.yaml             # 界面中文文案
 ├── hugo.yaml                # 站点配置
@@ -86,16 +86,15 @@ git add -A && git commit -m "post: 新文章标题" && git push
 6. Cloudflare 控制台 → Web Analytics 添加站点，拿到 token 填进 `hugo.yaml` 的 `params.analytics.cloudflare.token`。
 7. （暂不做）邮件订阅：第一版只用 RSS 订阅，不接第三方邮件服务。以后想加 Buttondown 等时，把订阅页地址填进 `hugo.yaml` 的 `params.newsletterURL`，首页横幅会自动出现“邮件订阅”按钮；留空则不显示（当前留空）。
 
-## 备份到 VPS（每周）
+## 备份到 Google Drive
 
-```bash
-cp .env.backup.example .env.backup    # 填 VPS_HOST / VPS_USER / VPS_PATH 等
-bash scripts/vps-backup.sh            # 手动备份一次
-bash scripts/vps-backup.sh --cron     # 给计划任务调用
-```
+备份由站长手动放到 Google Drive（保留最近 12 份），仓库里不再附带自动备份脚本。
 
-脚本用 `rsync` 把整个工作区（含 `drafts/`）同步到 VPS，并在 VPS 上保留最近 12 份 tar.gz 快照。
-Windows 可用“任务计划程序”每周运行一次 Git Bash：`bash /c/Users/zhu/Desktop/个人博客网站/scripts/vps-backup.sh --cron`。
+**备份什么**：整个博客工作区，重点是 `drafts/` 里的草稿（不在 GitHub）和站点配置；`public/`、`resources/`、`hugo.exe` 是构建产物或本地工具，可以不备。
+
+**怎么备**：把 `C:\Users\zhu\Desktop\个人博客网站` 整个文件夹（或至少 `content/`、`drafts/`、`hugo.yaml`、`layouts/`、`assets/`、`static/`、`scripts/`）复制到 Google Drive 里带日期的文件夹，例如 `zhutechai-backup-2026-12-27`；定期清理旧份，保留最近 12 份。
+
+> 恢复：把备份文件夹拷回本机任意路径，装好 Hugo 后 `bash scripts/preview.sh` 即可预览，`git push` 即可重新部署。
 
 ## 本地工具
 
@@ -107,4 +106,4 @@ Windows 可用“任务计划程序”每周运行一次 Git Bash：`bash /c/Use
 - 首批 4 篇文章（2 篇 VPS、1 篇 AI、1 篇资讯月报）是**示例内容**，用来把栏目、排版和流程跑通；上线前请替换成你自己的实测内容，尤其是资讯月报里的趋势判断。
 - 页脚保留 “Powered by Hugo & PaperMod” 署名，主题为 MIT 许可。
 
-<!-- 状态：2026-12-27 博客上线，GitHub Actions 自动部署验证中 -->
+<!-- 状态：2026-12-27 博客已上线；GitHub Actions 自动部署验证通过；备份为手动放 Google Drive -->
