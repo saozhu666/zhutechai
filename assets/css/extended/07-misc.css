@@ -1,0 +1,66 @@
+/* ============================================================
+   折镜 · 细节与降级
+   ============================================================ */
+
+/* 阅读进度条（由 extend_footer.html 注入） */
+#reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--accent);
+    z-index: 60;
+    transition: width 0.1s linear;
+}
+
+/* 代码块复制按钮 */
+.copy-code {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    top: 8px;
+    right: 8px;
+}
+
+/* 图片圆角与阴影 */
+.md-content img {
+    border-radius: 12px;
+}
+
+/* 页面加载淡入（尊重 reduced-motion） */
+@media (prefers-reduced-motion: no-preference) {
+    .main {
+        animation: zj-fade 0.35s ease both;
+    }
+}
+
+@keyframes zj-fade {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* 打印样式：去掉导航与装饰 */
+@media print {
+    .header,
+    .footer,
+    .top-link,
+    #reading-progress,
+    .home-info .hero-actions {
+        display: none !important;
+    }
+
+    .md-content {
+        font-size: 12pt;
+    }
+}

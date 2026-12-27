@@ -1,0 +1,159 @@
+/* ============================================================
+   折镜 · 基础排版
+   ============================================================ */
+
+body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    letter-spacing: 0.01em;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--accent-contrast);
+}
+
+a {
+    transition: color 0.15s ease;
+}
+
+/* 正文链接：橙色下划线，悬停变实 */
+.md-content a:not(.anchor) {
+    color: var(--accent);
+    box-shadow: 0 1px 0 var(--accent);
+    text-decoration: none;
+}
+
+.md-content a:not(.anchor):hover {
+    color: var(--accent-hover);
+    box-shadow: 0 2px 0 var(--accent-hover);
+}
+
+/* 正文段落与列表间距 */
+.md-content p,
+.md-content ul,
+.md-content ol,
+.md-content table {
+    margin-bottom: 1.25em;
+}
+
+.md-content {
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+/* 标题层级 */
+.md-content h2 {
+    font-size: 1.62em;
+    line-height: 1.35;
+    margin: 2.2em auto 0.9em;
+    padding-top: 0.2em;
+    letter-spacing: -0.01em;
+    border-top: 1px solid var(--border);
+    padding-top: 1.2em;
+}
+
+.md-content h3 {
+    font-size: 1.28em;
+    line-height: 1.4;
+    margin: 1.8em auto 0.7em;
+}
+
+.md-content h4 {
+    font-size: 1.08em;
+    margin: 1.5em auto 0.5em;
+}
+
+.md-content h2 .anchor,
+.md-content h3 .anchor {
+    color: var(--accent);
+    opacity: 0.6;
+}
+
+/* 引用块：左侧橙色竖线 */
+.md-content blockquote {
+    margin: 1.5em 0;
+    padding: 0.9em 1.2em;
+    border-inline-start: 3px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 10px 10px 0;
+    color: var(--primary);
+}
+
+.md-content blockquote p {
+    margin-bottom: 0;
+}
+
+.md-content blockquote p + p {
+    margin-top: 0.6em;
+}
+
+/* 行内代码 */
+.md-content code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    padding: 0.15em 0.4em;
+    border-radius: 6px;
+    background: var(--code-bg);
+    color: var(--primary);
+}
+
+/* 代码块 */
+.md-content .highlight:not(table) {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.5);
+}
+
+.md-content pre code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    line-height: 1.7;
+    padding: 16px 18px;
+    color: #d5d9e0;
+    background: var(--code-block-bg) !important;
+}
+
+/* 行内代码在链接里 */
+.md-content a code {
+    box-shadow: none;
+    color: var(--accent);
+}
+
+/* 表格 */
+.md-content table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94em;
+}
+
+.md-content table th,
+.md-content table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: start;
+}
+
+.md-content table th {
+    background: var(--code-bg);
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* 分隔线 */
+.md-content hr {
+    height: 1px;
+    background: var(--border);
+    margin: 2.4em 0;
+}
+
+/* 列表标记用橙色 */
+.md-content ul li::marker {
+    color: var(--accent);
+}
+
+.md-content ol li::marker {
+    color: var(--accent);
+    font-weight: 700;
+}

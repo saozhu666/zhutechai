@@ -1,0 +1,53 @@
+/* ============================================================
+   折镜 · 设计变量
+   亮/暗双主题 + 橙色点缀
+   ============================================================ */
+
+:root {
+    /* 颜色：亮色模式（偏暖纸张） */
+    --theme: #fbfaf7;
+    --entry: #ffffff;
+    --primary: #16181d;
+    --secondary: #666b76;
+    --tertiary: #e8e4dc;
+    --content: #252a33;
+    --code-block-bg: #14161b;
+    --code-bg: #f2efe8;
+    --border: #e8e4dc;
+
+    /* 品牌色 */
+    --accent: #e8582a;
+    --accent-hover: #c9441b;
+    --accent-soft: #fff0ea;
+    --accent-contrast: #ffffff;
+
+    /* 版式 */
+    --main-width: 760px;
+    --nav-width: 1060px;
+    --gap: 24px;
+    --content-gap: 20px;
+    --header-height: 64px;
+    --footer-height: 64px;
+    --radius: 12px;
+
+    --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* 主题 v8 用 :root[data-theme="dark"] 切换，不再给 body 加 .dark */
+:root[data-theme="dark"] {
+    --theme: #0f1115;
+    --entry: #171a20;
+    --primary: #eef0f4;
+    --secondary: #9aa1ad;
+    --tertiary: #2a2f3a;
+    --content: #c9ced8;
+    --code-block-bg: #0b0d11;
+    --code-bg: #1e232b;
+    --border: #262b34;
+
+    --accent: #ff7a4d;
+    --accent-hover: #ff956f;
+    --accent-soft: rgba(255, 122, 77, 0.14);
+    --accent-contrast: #14161b;
+}

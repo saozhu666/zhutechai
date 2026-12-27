@@ -1,0 +1,199 @@
+# ============================================================
+#  折镜 · zhutechai.com  ——  Hugo 站点配置
+#  文档：https://gohugo.io/configuration/all/
+# ============================================================
+
+# 站点地址：上线后 Cloudflare Pages 绑定自定义域名即为此地址
+baseURL: "https://zhutechai.com/"
+# 主题（本地 themes/PaperMod，v8.0）
+theme: "PaperMod"   # 需要 Hugo Extended ≥ 0.158（当前 v0.173.1）
+# 关闭 /index.html 重定向，Cloudflare Pages 对目录索引支持良好
+disablePathToLower: false
+enableRobotsTXT: true
+enableGitInfo: false
+defaultContentLanguage: "zh"
+locale: "zh-CN"
+# 站点标题（主题读取顶层 title）
+title: "zhutechai.com"
+timeZone: "Asia/Shanghai"
+hasCJKLanguage: true
+# 中文按“字”统计，用于阅读时长估算
+summaryLength: 120
+# 分页：少于 12 篇时不分页；关闭 /page/1/ 这类重复页面（避免重复收录）
+pagination:
+  pagerSize: 12
+  disableAliases: true
+
+# 输出格式：HTML + RSS + 搜索索引 JSON
+outputs:
+  home: ["HTML", "RSS", "JSON"]
+  section: ["HTML", "RSS"]
+
+mediaTypes:
+  application/json:
+    suffixes: ["json"]
+
+# 站点级参数
+params:
+  env: production
+  description: "折镜的个人技术博客：AI 工具实测、VPS 折腾笔记、每月科技资讯精选。写给零基础读者的步骤型教程。"
+  keywords: ["AI", "VPS", "科技资讯", "AI工具", "服务器", "零基础教程", "折镜"]
+  author: "折镜"
+  DateFormat: "2006-01-02"
+  defaultTheme: auto
+  disableThemeToggle: false
+  disableScrollToTop: false
+  disableSpecial1stPost: true
+  ShowReadingTime: true
+  ShowWordCount: false
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowPostNavLinks: true
+  ShowToc: true
+  TocOpen: false
+  UseHugoToc: true
+  ShowRssButtonInSectionTermList: true
+  hideFooter: false
+  ShowFullTextinRSS: true   # RSS 输出全文，方便订阅器直接阅读
+  ShowShareButtons: false
+  comments: false
+  mainSections: ["vps", "ai", "news"]
+  # 搜索配置（PaperMod 新版）
+  search:
+    fields: ["title", "tags", "content", "summary"]
+    contentlength: 3000
+    limit: 12
+    fuzzy: true
+    casesensitive: false
+
+  # 页脚
+  footer:
+    hideCopyright: false
+    text: "文章许可 CC BY-NC-SA 4.0 · 代码 MIT"
+
+  # 首页个人署名横幅
+  homeInfoParams:
+    Title: "折镜"
+    Content: "AI · VPS · 科技实测笔记"
+    AlignSocialIconsTo: "center"
+
+  # 社交图标（GitHub 勘误入口 + RSS）
+  socialIcons:
+    - name: GitHub
+      icon: github
+      url: "https://github.com/saozhu666"
+      title: "GitHub"
+    - name: RSS
+      icon: rss
+      url: "/index.xml"
+      title: "RSS 订阅"
+
+  # 邮件订阅地址（Buttondown）：注册后把订阅页地址填在这里，例如 "https://buttondown.email/zhutechai"
+  # 留空则首页不显示“邮件订阅”按钮
+  newsletterURL: "https://buttondown.email/zhutechai"
+
+  # 默认社交分享图（OpenGraph / Twitter Card）
+  images: ["/images/og-cover.png"]
+
+  # 站点资源
+  assets:
+    favicon: "/images/favicon.ico"
+    favicon16x16: "/images/favicon-16x16.png"
+    favicon32x32: "/images/favicon-32x32.png"
+    apple_touch_icon: "/images/apple-touch-icon.png"
+    safari_pinned_tab: "/images/favicon.svg"
+    theme_color: "#ff6a3d"
+    msapplication_TileColor: "#14181c"
+    disableFingerprinting: false
+
+  # 分析统计：Cloudflare Web Analytics（在 Cloudflare 后台拿到 token 后填这里）
+  # 形如 1234567890abcdef... 的 32 位 token
+  analytics:
+    cloudflare:
+      token: ""
+
+# 顶部导航
+menu:
+  main:
+    - identifier: vps
+      name: "VPS"
+      url: "/vps/"
+      weight: 10
+    - identifier: ai
+      name: "AI"
+      url: "/ai/"
+      weight: 20
+    - identifier: news
+      name: "资讯"
+      url: "/news/"
+      weight: 30
+    - identifier: archives
+      name: "归档"
+      url: "/archives/"
+      weight: 40
+    - identifier: about
+      name: "关于"
+      url: "/about/"
+      weight: 50
+    - identifier: search
+      name: "搜索"
+      url: "/search/"
+      weight: 60
+
+# 分类法：标签做交叉索引
+taxonomies:
+  tag: "tags"
+
+# 永久链接：按栏目分路径 /vps/文章名/ /ai/文章名/ /news/文章名/
+permalinks:
+  page:
+    vps: "/vps/:contentbasename/"
+    ai: "/ai/:contentbasename/"
+    news: "/news/:contentbasename/"
+  section:
+    vps: "/vps/"
+    ai: "/ai/"
+    news: "/news/"
+  term: "/tags/:slug/"
+
+# Markdown 渲染
+markup:
+  goldmark:
+    renderer:
+      unsafe: true  # 允许正文里写 <details> 折叠块（原理折叠）；内容由作者本人撰写
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [["$$", "$$"], ["\\[", "\\]"]]
+          inline: [["$", "$"], ["\\(", "\\)"]]
+  highlight:
+    noClasses: false
+    anchorLineNos: false
+    codeFences: true
+    guessSyntax: false
+    lineNos: false
+    style: "catppuccin-mocha"
+  tableOfContents:
+    startLevel: 2
+    endLevel: 4
+    ordered: false
+
+# 图片处理
+imaging:
+  resampleFilter: "Lanczos"
+  anchor: "Center"
+  jpeg:
+    quality: 85
+  webp:
+    quality: 85
+  avif:
+    quality: 70
+
+# 构建
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+build:
+  cleanDestinationDir:
+    enable: true

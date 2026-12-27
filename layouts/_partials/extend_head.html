@@ -1,0 +1,12 @@
+{{- /* 折镜 · 自定义 head 注入 */ -}}
+{{- /* Cloudflare Web Analytics：在 hugo.yaml 的 params.analytics.cloudflare.token 填入真实 token 后生效 */ -}}
+{{- with site.Params.analytics.cloudflare.token }}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
+{{- end }}
+
+{{- /* 搜索页增强脚本（空态与无结果提示） */ -}}
+{{- if eq .Layout "search" }}
+<script defer src="{{ "js/search-extra.js" | relURL }}"></script>
+{{- end }}
+
+<meta name="color-scheme" content="light dark">

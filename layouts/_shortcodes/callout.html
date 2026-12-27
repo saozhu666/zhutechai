@@ -1,0 +1,14 @@
+{{- /* 折镜 · 提示框短代码
+用法：
+{{< callout tip >}}
+正文，支持 Markdown。
+{{< /callout >}}
+type 可选 tip / warn / info（默认 info） */ -}}
+{{- $type := .Get 0 | default "info" -}}
+{{- $icons := dict "tip" "💡" "warn" "⚠️" "info" "ℹ️" -}}
+<div class="callout {{ $type }}">
+  <span class="callout-icon" aria-hidden="true">{{ index $icons $type | default "ℹ️" }}</span>
+  <div class="callout-body">
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+</div>

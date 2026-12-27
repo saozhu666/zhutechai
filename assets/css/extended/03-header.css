@@ -1,0 +1,95 @@
+/* ============================================================
+   折镜 · 顶部导航
+   ============================================================ */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--theme) 88%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-nav {
+    max-width: calc(var(--nav-width) + var(--gap) * 2);
+    padding: 0 6px;
+    line-height: var(--header-height);
+}
+
+.logo a {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 品牌小方块：橙底白字折 */
+.logo a::before {
+    content: "折";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    transform: translateY(-1px);
+}
+
+/* 去掉 PaperMod 默认 logo 图占位 */
+.logo a img,
+.logo a svg {
+    display: none;
+}
+
+#menu {
+    gap: 2px;
+}
+
+#menu li + li {
+    margin-inline-start: 0;
+}
+
+#menu a {
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: var(--secondary);
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+#menu a:hover {
+    color: var(--primary);
+    background: var(--code-bg);
+}
+
+#menu .active {
+    color: var(--accent);
+    font-weight: 700;
+    border-bottom: none;
+    box-shadow: inset 0 -2px 0 var(--accent);
+    border-radius: 0;
+}
+
+.theme-toggle {
+    color: var(--secondary);
+    transition: color 0.15s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+    color: var(--accent);
+    transform: rotate(12deg);
+}
+
+.logo-switches {
+    margin-inline-start: 4px;
+}

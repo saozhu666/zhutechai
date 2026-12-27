@@ -1,0 +1,68 @@
+{{- define "main" }}
+{{- /* 折镜 · 首页：个人署名横幅 + 三栏入口 + 最新文章列表 */ -}}
+
+{{- $sections := slice
+    (dict "name" "VPS" "key" "vps" "desc" "服务器选购、部署与避坑，手把手实测")
+    (dict "name" "AI" "key" "ai" "desc" "AI 工具实测、提示词与效率工作流")
+    (dict "name" "资讯" "key" "news" "desc" "每月科技精选，只挑真正影响你的")
+-}}
+
+{{- partial "home_info.html" . }}
+
+<section class="section-cards" aria-label="栏目入口">
+    {{- range $sections }}
+    {{- $sec := site.GetPage (printf "/%s" .key) }}
+    {{- $count := 0 }}
+    {{- with $sec }}{{ $count = len .RegularPages }}{{ end }}
+    <a class="section-card" href="{{ printf "/%s/" .key | relURL }}">
+        <div class="sc-top">
+            <span class="sc-name">{{ .name }}</span>
+            <span class="sc-count">{{ $count }} 篇</span>
+        </div>
+        <div class="sc-desc">{{ .desc }}</div>
+    </a>
+    {{- end }}
+</section>
+
+{{- $pages := where site.RegularPages "Section" "in" (slice "vps" "ai" "news") }}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" true }}
+{{- $paginator := .Paginate $pages }}
+
+<div class="list-heading">
+    <h2>最新文章</h2>
+    <a href="{{ "/archives/" | relURL }}">全部归档 →</a>
+</div>
+
+{{- range $paginator.Pages }}
+{{- $cat := .Section }}
+{{- $catLabel := index (dict "vps" "VPS" "ai" "AI" "news" "资讯") $cat | default $cat }}
+<article class="post-entry">
+    <span class="entry-cat">{{ $catLabel }}</span>
+    <header class="entry-header">
+        <h2 class="entry-hint-parent">{{ .Title }}</h2>
+    </header>
+    {{- if (ne (.Param "hideSummary") true) }}
+    <div class="entry-content">
+        <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}…{{ end }}</p>
+    </div>
+    {{- end }}
+    <footer class="entry-footer">
+        {{- partial "post_meta.html" . -}}
+    </footer>
+    <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+</article>
+{{- end }}
+
+{{- if gt $paginator.TotalPages 1 }}
+<footer class="page-footer">
+    <nav class="pagination">
+        {{- if $paginator.HasPrev }}
+        <a class="prev" href="{{ $paginator.Prev.URL | absURL }}">«&nbsp;上一页</a>
+        {{- end }}
+        {{- if $paginator.HasNext }}
+        <a class="next" href="{{ $paginator.Next.URL | absURL }}">下一页&nbsp;»</a>
+        {{- end }}
+    </nav>
+</footer>
+{{- end }}
+{{- end }}

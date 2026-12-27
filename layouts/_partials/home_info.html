@@ -1,0 +1,24 @@
+{{- /* 折镜 · 首页个人署名横幅
+       沿用 PaperMod 的 homeInfoParams（标题 / 副标题），增加操作按钮。
+       订阅入口：在 hugo.yaml 的 params.newsletterURL 填入 Buttondown 订阅地址后，
+       横幅会多出一个“邮件订阅”按钮；留空则不显示。 */ -}}
+{{- with site.Params.homeInfoParams }}
+<article class="home-info">
+    <header class="entry-header">
+        <h1>{{ .Title | default site.Title | markdownify }}</h1>
+    </header>
+    <div class="entry-content">
+        {{ .Content | markdownify }}
+    </div>
+    <footer class="entry-footer">
+        {{ partial "social_icons.html" (dict "align" .AlignSocialIconsTo) }}
+        <div class="hero-actions">
+            <a class="hero-btn primary" href="{{ "/vps/" | relURL }}">从 VPS 开始 →</a>
+            {{- with site.Params.newsletterURL }}
+            <a class="hero-btn" href="{{ . }}" target="_blank" rel="noopener noreferrer">邮件订阅</a>
+            {{- end }}
+            <a class="hero-btn" href="{{ "/about/" | relURL }}">关于折镜</a>
+        </div>
+    </footer>
+</article>
+{{- end -}}

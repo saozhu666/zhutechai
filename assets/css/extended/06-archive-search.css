@@ -1,0 +1,177 @@
+/* ============================================================
+   折镜 · 归档 / 标签 / 搜索 / 404 / 页脚
+   ============================================================ */
+
+/* 归档页 */
+.archive-posts {
+    font-size: 15px;
+}
+
+.archive-year {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-top: 32px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+}
+
+.archive-month-header {
+    font-family: var(--font-mono);
+    color: var(--secondary);
+    font-size: 13px;
+}
+
+.archive-entry {
+    padding: 8px 10px;
+    margin: 4px 0;
+    border-radius: 8px;
+    transition: background 0.15s ease;
+}
+
+.archive-entry:hover {
+    background: var(--code-bg);
+}
+
+.archive-entry-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.archive-meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+/* 标签云 */
+.terms-tags {
+    padding: 0;
+    margin: 8px 0 0;
+}
+
+.terms-tags li {
+    margin: 6px;
+    font-weight: 600;
+}
+
+.terms-tags a {
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 14px;
+    color: var(--primary);
+    transition: all 0.15s ease;
+}
+
+.terms-tags a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.terms-tags a sup {
+    color: var(--accent);
+    font-family: var(--font-mono);
+}
+
+/* 搜索页 */
+#searchbox input {
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--entry);
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 500;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#searchbox input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    outline: none;
+}
+
+#searchResults {
+    margin: 16px 0 0;
+    padding: 0;
+}
+
+#searchResults li {
+    list-style: none;
+    padding: 14px 16px;
+    margin: 8px 0;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--entry);
+    font-weight: 600;
+    transition: border-color 0.15s ease;
+}
+
+#searchResults li:hover {
+    border-color: var(--accent);
+}
+
+#searchResults li .entry-header {
+    font-size: 16px;
+    color: var(--primary);
+}
+
+/* 404 */
+.not-found {
+    font-size: clamp(90px, 22vw, 180px);
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    padding: 60px 0 30px;
+    color: var(--accent);
+    letter-spacing: -0.04em;
+}
+
+/* 页脚 */
+.footer {
+    color: var(--secondary);
+    font-size: 12.5px;
+    line-height: 1.9;
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+}
+
+.footer a {
+    color: var(--secondary);
+    border-bottom: 1px solid transparent;
+}
+
+.footer a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+/* 回到顶部 */
+.top-link {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border-radius: 12px;
+    box-shadow: 0 12px 24px -12px rgba(232, 88, 42, 0.7);
+}
+
+.top-link:hover {
+    background: var(--accent-hover);
+    color: var(--accent-contrast);
+}
+
+/* 滚动条 */
+.list::-webkit-scrollbar,
+pre::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.list::-webkit-scrollbar-thumb,
+pre::-webkit-scrollbar-thumb {
+    background: var(--tertiary);
+    border-radius: 8px;
+}

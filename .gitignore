@@ -1,0 +1,32 @@
+# 构建产物
+/public/
+/resources/_gen/
+/dist-check/
+.hugo_build.lock
+
+# 本地工具（hugo.exe 体积大，不进仓库；CI 用官方安装）
+/.tools/
+/hugo.exe
+
+# 草稿：只留本地，不进公开仓库（由 VPS 备份兜底）
+/drafts/
+/content/drafts/
+
+# 预览截图
+/.preview-*.png
+/home-preview.html
+/post-preview.html
+
+# 备份脚本的 VPS 连接信息（含主机地址，勿公开）
+.env.backup
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 预览合并目录与 Hugo 锁文件
+/.preview-content/
+.hugo_build.lock

@@ -1,0 +1,47 @@
+# 折镜 · zhutechai.com 自动构建并发布到 Cloudflare Pages
+#
+# 触发：推送到 main 分支，或在 GitHub Actions 页面手动运行。
+# 上线前需要在 GitHub 仓库 Settings → Secrets and variables → Actions 里配置：
+#   CLOUDFLARE_API_TOKEN   —— Cloudflare 账户 API Token（权限：Cloudflare Pages: Edit）
+#   CLOUDFLARE_ACCOUNT_ID  —— Cloudflare 账户 ID（控制台右下角可复制）
+# 以及把仓库 Settings → Pages 的构建方式保持默认（不要选 GitHub Pages），
+# 在 Cloudflare Pages 控制台里用 “Direct Upload” 方式创建项目 zhutechai，
+# 本项目第一次成功运行后会自动出现在 Cloudflare Pages 的 zhutechai 项目里。
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Hugo (Extended)
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.173.1'
+          extended: true
+
+      - name: Build
+        run: hugo --gc --minify --environment production
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=zhutechai --branch=main
