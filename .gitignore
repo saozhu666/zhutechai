@@ -30,3 +30,7 @@ Thumbs.db
 # 预览合并目录与 Hugo 锁文件
 /.preview-content/
 .hugo_build.lock
+
+# 环境变量文件一律不进仓库（示例除外）
+.env*
+!.env.backup.example

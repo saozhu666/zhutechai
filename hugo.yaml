@@ -110,7 +110,7 @@ params:
   # 形如 1234567890abcdef... 的 32 位 token
   analytics:
     cloudflare:
-      token: ""
+      token: "600cfbabe5c241a3ae045575f2eea2da"
 
 # 顶部导航
 menu:
