@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Hugo 站点 | ✅ 已构建 | Hugo Extended 0.173.1（仓库根 `hugo.exe`），`bash scripts/build.sh` 输出到 `public/` |
 | 主题 | ✅ 已接入 | PaperMod（main 快照 2ede2cd），本地 `themes/PaperMod`，不依赖网络拉取 |
-| 首页 | ✅ 已定制 | 折镜署名横幅 + 三栏入口卡片 + 最新文章列表；按钮：从 VPS 开始 / 邮件订阅 / 关于折镜 |
+| 首页 | ✅ 已定制 | 折镜署名横幅 + 三栏入口卡片 + 最新文章列表；按钮：从 VPS 开始 / 关于折镜（邮件订阅暂不启用） |
 | 栏目与 URL | ✅ 已建 | `/vps/` `/ai/` `/news/`，文章路径 `/vps/文章名/`；标签 `/tags/标签/` |
 | 视觉 | ✅ 已定制 | 亮/暗跟随系统 + 手动切换（localStorage 记忆）；橙色 `#e8582a`（暗色 `#ff7a4d`）点缀；技术杂志排版 |
 | 文章页 | ✅ 已定制 | 栏目徽章、面包屑、折叠目录、提示框、`<details>` 原理折叠、代码复制、阅读进度条、上下篇 |
@@ -31,13 +31,12 @@
 4. **GitHub Secrets**：仓库 Settings → Secrets and variables → Actions 添加 `CLOUDFLARE_API_TOKEN`（权限 Cloudflare Pages: Edit）和 `CLOUDFLARE_ACCOUNT_ID`。
 5. **绑定域名**：Cloudflare Pages → zhutechai → Custom domains → 添加 `zhutechai.com`（建议同时加 `www` 并 301 到裸域）。
 6. **Cloudflare Web Analytics**：控制台 → Web Analytics → 添加站点 → 复制 token → 填到 `hugo.yaml` 的 `params.analytics.cloudflare.token`（现在是空字符串，填了才会注入统计脚本）。
-7. **Buttondown**：注册 → 创建 newsletter（建议用户名 `zhutechai`）→ 确认订阅页地址，填到 `hugo.yaml` 的 `params.newsletterURL`（目前是占位 `https://buttondown.email/zhutechai`，如果被占用请换成你的真实地址）。
+7. ~~Buttondown~~：**暂不启用**。第一版只用 RSS 订阅（全文输出）。`params.newsletterURL` 保持留空，首页不显示“邮件订阅”按钮；以后要加时再把订阅页地址填回去即可。
 8. **VPS 备份**：`cp .env.backup.example .env.backup` 填主机/用户/路径 → 手动跑一次 `bash scripts/vps-backup.sh` → 在 Windows 任务计划程序里每周跑一次 `bash scripts/vps-backup.sh --cron`。
 
 ## 三、占位与示例，需要你替换
 
 - **4 篇示例文章**：都是按你的定位写的示范稿，上线前请替换/改写为你的实测内容，尤其是月报里的趋势判断（文中已注明是示例）。
-- **Buttondown 地址**：`hugo.yaml` → `params.newsletterURL`。
 - **Cloudflare Analytics token**：`hugo.yaml` → `params.analytics.cloudflare.token`（留空则不统计）。
 - **关于页**：`content/about/index.md` 里的自我介绍目前是通用文案，可按你的口吻调整。
 - **GitHub 勘误入口**：目前指向 `https://github.com/saozhu666`（你的账号主页），仓库建好后可改为具体 issues 地址。
@@ -50,13 +49,13 @@
 - 草稿 `drafts/example-draft.md` 不在 `public/` 中；`preview.sh` 预览时可见。
 - 搜索实测：输入「VPS」出 4 条，输入「月报」出 1 条，输入不存在的词显示无结果提示。
 - 主题切换：`data-theme` 在 dark/light 间切换并写入 localStorage。
-- 折叠块、提示框、代码复制按钮、阅读进度条、RSS 全文输出：均实测生效。
+- 折叠块、提示框、代码复制按钮、阅读进度条、RSS 全文输出：均实测生效；首页已无“邮件订阅”按钮。
 - 截图：`docs/screenshots/`（首页亮/暗、文章页亮/暗、移动端首页）。
 
 ## 五、后置项（按已确认方案暂不做）
 
 - 评论系统（Giscus 等）——MVP 明确不做。
-- 邮件订阅真正接入（只放了按钮链接，表单在 Buttondown 页面）。
+- 邮件订阅：按你的决定暂不启用，第一版只保留 RSS；`hugo.yaml` 的 `newsletterURL` 留空，以后填上地址即可恢复按钮。
 - 会员/付费/广告——前 6 个月不变现。
 - 多语言——仅简体中文。
 - 旧文章改写——你手里 1–2 篇旧文需要你自己提供或改写，我没有读取你电脑上的其他文件。

@@ -88,9 +88,10 @@ params:
       url: "/index.xml"
       title: "RSS 订阅"
 
-  # 邮件订阅地址（Buttondown）：注册后把订阅页地址填在这里，例如 "https://buttondown.email/zhutechai"
-  # 留空则首页不显示“邮件订阅”按钮
-  newsletterURL: "https://buttondown.email/zhutechai"
+  # 邮件订阅地址（暂不启用）：以后接入 Buttondown 等第三方邮件订阅时，
+  # 把订阅页地址填在这里，例如 "https://buttondown.email/你的用户名"；
+  # 留空时首页不显示“邮件订阅”按钮（当前为留空状态）。
+  newsletterURL: ""
 
   # 默认社交分享图（OpenGraph / Twitter Card）
   images: ["/images/og-cover.png"]

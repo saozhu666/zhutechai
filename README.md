@@ -9,6 +9,7 @@ AI · VPS · 科技实测笔记。写给零基础读者的步骤型教程。
 | 作者 | 折镜（单人署名）；AI 辅助整理起草，实测结论人工核验 |
 | 技术栈 | Hugo Extended 0.173.1 + PaperMod（main 快照 2ede2cd，要求 Hugo ≥ 0.158），Markdown 存在 Git |
 | 托管 | Cloudflare Pages（自动构建） + Cloudflare Web Analytics |
+| 订阅 | 第一版只提供 RSS（全文输出）；邮件订阅暂不启用 |
 | 视觉 | 跟随系统亮/暗双主题，橙色点缀，克制的技术杂志感 |
 | 许可 | 文章 CC BY-NC-SA 4.0，代码 MIT |
 
@@ -83,7 +84,7 @@ git add -A && git commit -m "post: 新文章标题" && git push
    - `CLOUDFLARE_ACCOUNT_ID`：Cloudflare 账户 ID
 5. 推送 main 分支即自动构建并发布；到 Cloudflare Pages → zhutechai → Custom domains 绑定 `zhutechai.com`（以及 `www` 重定向）。
 6. Cloudflare 控制台 → Web Analytics 添加站点，拿到 token 填进 `hugo.yaml` 的 `params.analytics.cloudflare.token`。
-7. Buttondown：注册后创建 newsletter，把订阅页地址填进 `hugo.yaml` 的 `params.newsletterURL`（例如 `https://buttondown.email/zhutechai`），首页横幅会自动出现“邮件订阅”按钮；留空则不显示。
+7. （暂不做）邮件订阅：第一版只用 RSS 订阅，不接第三方邮件服务。以后想加 Buttondown 等时，把订阅页地址填进 `hugo.yaml` 的 `params.newsletterURL`，首页横幅会自动出现“邮件订阅”按钮；留空则不显示（当前留空）。
 
 ## 备份到 VPS（每周）
 
